@@ -1,38 +1,75 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { 
   ArrowLeft, CheckCircle2, Shield, Sun, FileText, 
   Phone, Clock, Zap, Award, Share2, ArrowRight 
 } from 'lucide-react';
-import { SEO } from '../components/SEO';
+import { SEO, SITE_URL } from '../components/SEO';
 import { products as fallbackProducts } from '../data/products';
 import { companyInfo } from '../data/companyInfo';
 import { getProductBySlug } from '../api';
+import { NotFound } from './NotFound';
 
 export function ProductDetail({ onOpenQuoteModal }) {
   const { slug } = useParams();
-  const navigate = useNavigate();
 
-  const initialProduct = fallbackProducts.find(p => p.slug === slug || p.id === slug) || fallbackProducts[0];
+  const initialProduct = fallbackProducts.find(p => p.slug === slug || p.id === slug) || null;
   const [product, setProduct] = useState(initialProduct);
-  const [activeImage, setActiveImage] = useState(initialProduct.image);
+  const [activeImage, setActiveImage] = useState(initialProduct ? initialProduct.image : '');
+  const [loading, setLoading] = useState(!initialProduct);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
+    let active = true;
+    const matchedFallback = fallbackProducts.find(p => p.slug === slug || p.id === slug) || null;
+    setProduct(matchedFallback);
+    setActiveImage(matchedFallback ? matchedFallback.image : '');
+    setNotFound(false);
+    setLoading(!matchedFallback);
+
     if (slug) {
       getProductBySlug(slug).then(pData => {
+        if (!active) return;
         if (pData) {
           setProduct(pData);
           setActiveImage(pData.image);
+          setNotFound(false);
+        } else if (!matchedFallback) {
+          setProduct(null);
+          setNotFound(true);
         }
+        setLoading(false);
       });
+    } else {
+      setNotFound(true);
+      setLoading(false);
     }
+
+    return () => {
+      active = false;
+    };
   }, [slug]);
+
+  if (loading) {
+    return (
+      <main className="font-sans bg-slate-50/60 py-10 min-h-[60vh]" aria-busy="true" />
+    );
+  }
+
+  if (notFound || !product) {
+    return <NotFound />;
+  }
+
+  const resolvedSchemaImage =
+    typeof product.image === 'string' && product.image.startsWith('/')
+      ? `${SITE_URL}${product.image}`
+      : product.image;
 
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": product.name,
-    "image": product.image,
+    "image": resolvedSchemaImage,
     "description": product.shortDescription,
     "brand": {
       "@type": "Brand",
@@ -45,10 +82,11 @@ export function ProductDetail({ onOpenQuoteModal }) {
       <SEO 
         title={`${product.name} | Godas Business Corp`}
         description={product.shortDescription}
+        canonicalUrl={`${SITE_URL}/products/${product.slug || product.id}`}
         schemaData={schemaData}
       />
 
-      <main className="font-sans bg-slate-50/60 py-10">
+      <main className="font-sans bg-slate-50/60 py-10 overflow-x-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           {/* Back breadcrumb */}
@@ -70,7 +108,10 @@ export function ProductDetail({ onOpenQuoteModal }) {
                 <div className="relative h-80 sm:h-96 rounded-xl overflow-hidden bg-slate-100">
                   <img
                     src={activeImage}
-                    alt={product.name}
+                    alt={`${product.name} - ${product.category} by Godas Business Corporation`}
+                    width="800"
+                    height="384"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-3 left-3 bg-[#14532D] text-white text-xs font-bold px-3 py-1 rounded-full border border-emerald-700">
@@ -86,7 +127,7 @@ export function ProductDetail({ onOpenQuoteModal }) {
                       activeImage === product.image ? 'border-[#16A34A] scale-95 ring-2 ring-[#16A34A]/20' : 'border-slate-200'
                     }`}
                   >
-                    <img src={product.image} alt="Main" className="w-full h-full object-cover" />
+                    <img src={product.image} alt={`${product.name} primary view`} width="80" height="64" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </button>
                   {product.secondaryImages && product.secondaryImages.map((img, i) => (
                     <button
@@ -96,7 +137,7 @@ export function ProductDetail({ onOpenQuoteModal }) {
                         activeImage === img ? 'border-[#16A34A] scale-95 ring-2 ring-[#16A34A]/20' : 'border-slate-200'
                       }`}
                     >
-                      <img src={img} alt={`Thumb ${i}`} className="w-full h-full object-cover" />
+                      <img src={img} alt={`${product.name} installation view ${i + 1}`} width="80" height="64" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>
@@ -121,9 +162,9 @@ export function ProductDetail({ onOpenQuoteModal }) {
 
               {/* Key Features List */}
               <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
-                <h3 className="text-lg font-bold text-[#14532D]">
+                <h2 className="text-lg font-bold text-[#14532D]">
                   Key Engineering Features
-                </h3>
+                </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {product.keyFeatures.map((feat, idx) => (
                     <div key={idx} className="flex items-start text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
@@ -136,9 +177,9 @@ export function ProductDetail({ onOpenQuoteModal }) {
 
               {/* Technical Specifications Table */}
               <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
-                <h3 className="text-lg font-bold text-[#14532D]">
+                <h2 className="text-lg font-bold text-[#14532D]">
                   Technical Specifications
-                </h3>
+                </h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs text-left">
                     <tbody className="divide-y divide-slate-100">
@@ -156,10 +197,10 @@ export function ProductDetail({ onOpenQuoteModal }) {
               {/* Drying Time Comparison Table */}
               {product.dryingTimeComparison && product.dryingTimeComparison.length > 0 && (
                 <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-lg font-bold text-[#14532D]">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
+                    <h2 className="text-lg font-bold text-[#14532D]">
                       Drying Time Performance Comparison
-                    </h3>
+                    </h2>
                     <span className="text-[10px] font-bold text-[#14532D] bg-[#F4B400]/30 px-2.5 py-1 rounded border border-[#F4B400]/50">
                       60% Faster Drying
                     </span>
@@ -190,9 +231,9 @@ export function ProductDetail({ onOpenQuoteModal }) {
 
               {/* Suitable Crops */}
               <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
-                <h3 className="text-lg font-bold text-[#14532D]">
+                <h2 className="text-lg font-bold text-[#14532D]">
                   Recommended Crops & Applications
-                </h3>
+                </h2>
                 <div className="flex flex-wrap gap-2">
                   {product.suitableFor.map((item, i) => (
                     <span key={i} className="bg-slate-100 text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200">
@@ -212,9 +253,9 @@ export function ProductDetail({ onOpenQuoteModal }) {
                   <span className="text-[10px] uppercase tracking-wider text-[#16A34A] font-bold block mb-1">
                     Direct Manufacturer Proposal
                   </span>
-                  <h3 className="text-xl font-extrabold text-[#14532D]">
+                  <h2 className="text-xl font-extrabold text-[#14532D]">
                     Request Technical Proposal
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-500 mt-1">
                     Includes CAD layout, batch calculations & material specifications.
                   </p>

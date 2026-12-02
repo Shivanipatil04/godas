@@ -58,5 +58,17 @@ export const faqs = [
     category: "Market Support",
     question: "Do you offer market linkage and value-addition support?",
     answer: "Yes, we support our clients with market intelligence, buyer networking connections, and value-addition advice for dehydrated products such as spices, onion flakes, moringa powder, and dried fruits to ensure profitable commercial viability."
+  },
+  {
+    id: 11,
+    category: "Technical",
+    question: "What factors determine solar dryer price and solar dryer setup cost?",
+    answer: "Solar dryer price and overall solar dryer setup cost depend on daily batch capacity (100 kg to 15,000 kg), dryer type (Polycarbonate Solar Tunnel, Hybrid Solar with Biomass/Electric backup, or Heat Pump Food Dehydrator), structural material (GI or Food-Grade SS-304), polycarbonate sheet thickness (4mm–8mm), and automation level (PLC sensors and controllers). Eligible buyers can also reduce net setup cost with 35% to 90% government subsidy schemes."
+  },
+  {
+    id: 12,
+    category: "Installation",
+    question: "What is included in the solar dryer installation cost and setup?",
+    answer: "Turnkey solar dryer installation cost covers thermal load and psychrometric sizing, 3D CAD layout engineering, factory fabrication of GI/SS-304 arches and trays, pre-shipment sensor testing, on-site foundation anchoring and polycarbonate tunnel assembly by our technicians (typically 3 to 5 days), initial crop trial runs, and operator SOP training."
   }
 ];

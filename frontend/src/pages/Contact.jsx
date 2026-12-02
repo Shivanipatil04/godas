@@ -3,7 +3,7 @@ import {
   Phone, Mail, MapPin, Clock, Send, CheckCircle2, 
   ShieldCheck, Sun, Building2, MessageSquare, Award 
 } from 'lucide-react';
-import { SEO } from '../components/SEO';
+import { SEO, SITE_URL } from '../components/SEO';
 import { companyInfo } from '../data/companyInfo';
 import { products } from '../data/products';
 
@@ -48,9 +48,10 @@ export function Contact() {
       <SEO 
         title="Contact Us | Godas Business Corporation Nashik"
         description="Contact Godas Business Corporation in Nashik, Maharashtra for industrial solar tunnel dryer inquiries, factory site visits, and NHM subsidy guidance."
+        canonicalUrl={`${SITE_URL}/contact`}
       />
 
-      <main className="font-sans">
+      <main className="font-sans overflow-x-hidden">
         
         {/* Banner */}
         <section className="bg-[#14532D] text-white py-16">
@@ -76,9 +77,9 @@ export function Contact() {
                 
                 {/* Contact Info Card */}
                 <div className="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
-                  <h3 className="text-xl font-bold text-[#14532D] border-b border-slate-200 pb-3">
+                  <h2 className="text-xl font-bold text-[#14532D] border-b border-slate-200 pb-3">
                     Corporate Office
-                  </h3>
+                  </h2>
 
                   <div className="space-y-4 text-xs text-slate-600">
                     <div className="flex items-start space-x-3">
@@ -137,9 +138,9 @@ export function Contact() {
                   
                   {!submitted ? (
                     <div>
-                      <h3 className="text-2xl font-extrabold text-[#14532D]">
+                      <h2 className="text-2xl font-extrabold text-[#14532D]">
                         Send Direct Sales & Technical Inquiry
-                      </h3>
+                      </h2>
                       <p className="text-xs text-slate-500 mt-1 mb-6">
                         Fill out the form below. Our technical team will calculate your batch thermal load requirements and respond promptly.
                       </p>
@@ -271,9 +272,9 @@ export function Contact() {
                       <div className="w-16 h-16 bg-slate-100 text-[#16A34A] rounded-full flex items-center justify-center mx-auto border border-slate-200">
                         <CheckCircle2 className="w-10 h-10" />
                       </div>
-                      <h3 className="text-2xl font-extrabold text-[#14532D]">
+                      <h2 className="text-2xl font-extrabold text-[#14532D]">
                         Inquiry Submitted Successfully!
-                      </h3>
+                      </h2>
                       <p className="text-xs text-slate-600 max-w-md mx-auto">
                         Thank you {formData.name}. Our technical sales engineer will contact you shortly at <strong className="text-slate-900">{formData.phone}</strong>.
                       </p>

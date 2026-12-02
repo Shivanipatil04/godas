@@ -2,12 +2,12 @@ import React from 'react';
 import {
   ShieldCheck, CheckCircle2
 } from 'lucide-react';
-import { SEO } from '../components/SEO';
+import { SEO, SITE_URL } from '../components/SEO';
 import { companyInfo } from '../data/companyInfo';
 import { companyStats } from '../data/stats';
 import { RevealOnScroll, RevealItem } from '../components/RevealOnScroll';
-import logoImg from '../assets/logo.png';
-import founderImg from '../assets/images/founder.png';
+import logoImg from '../assets/godas-business-corporation-logo.webp';
+import founderImg from '../assets/images/deepak-subhash-patil-director-godas.webp';
 
 export function About({ onOpenQuoteModal }) {
   const companyHighlights = [
@@ -23,6 +23,7 @@ export function About({ onOpenQuoteModal }) {
       <SEO
         title="About Us | Godas Business Corporation Nashik"
         description="Learn about Godas Business Corporation, India's trusted manufacturer of Polycarbonate Sheet Solar Tunnel Dryers and industrial food dehydration machinery."
+        canonicalUrl={`${SITE_URL}/about`}
       />
 
       <main className="font-sans overflow-x-hidden">
@@ -99,7 +100,10 @@ export function About({ onOpenQuoteModal }) {
                 <div className="w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[500px] flex justify-center items-center">
                   <img
                     src={logoImg}
-                    alt="Godas Business Corporation Logo"
+                    alt="Godas Business Corporation Official Logo - Nashik, Maharashtra"
+                    width="400"
+                    height="382"
+                    decoding="async"
                     className="w-full h-auto max-h-[480px] object-contain drop-shadow-xl hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -120,7 +124,11 @@ export function About({ onOpenQuoteModal }) {
                   <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-[#16A34A] shadow-lg mb-4 bg-slate-100">
                     <img
                       src={founderImg}
-                      alt="Founder - Godas Business Corporation"
+                      alt="Deepak Subhash Patil, Director of Godas Business Corporation, Nashik"
+                      width="144"
+                      height="180"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>

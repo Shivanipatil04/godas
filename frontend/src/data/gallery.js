@@ -1,8 +1,8 @@
-import gallery1 from "../assets/images/gallery/gallery-1.jpeg";
-import gallery2 from "../assets/images/gallery/gallery-2.jpeg";
-import gallery3 from "../assets/images/gallery/gallery-3.jpeg";
-import gallery4 from "../assets/images/gallery/gallery-4.jpeg";
-import gallery5 from "../assets/images/gallery/gallery-5.jpeg";
+import gallery1 from "../assets/images/gallery/solar-tunnel-dryer-installation-nashik.webp";
+import gallery2 from "../assets/images/gallery/hybrid-solar-tunnel-dryer-mahuva.webp";
+import gallery3 from "../assets/images/gallery/dehydrated-red-chilli-solar-dryer-output.webp";
+import gallery4 from "../assets/images/gallery/ss304-solar-dryer-trays-nashik-factory.webp";
+import gallery5 from "../assets/images/gallery/solar-air-circulation-ventilation-system.webp";
 
 export const galleryItems = [
   {

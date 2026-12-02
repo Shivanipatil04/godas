@@ -1,13 +1,13 @@
-import product1 from "../assets/images/products/product-1.jpeg";
-import product2 from "../assets/images/products/product-2.jpeg";
-import product3 from "../assets/images/products/product-3.jpeg";
-import product4 from "../assets/images/products/product-4.jpeg";
-import product5 from "../assets/images/products/product-5.jpeg";
-import gallery1 from "../assets/images/gallery/gallery-1.jpeg";
-import gallery2 from "../assets/images/gallery/gallery-2.jpeg";
-import gallery3 from "../assets/images/gallery/gallery-3.jpeg";
-import gallery4 from "../assets/images/gallery/gallery-4.jpeg";
-import gallery5 from "../assets/images/gallery/gallery-5.jpeg";
+import product1 from "../assets/images/products/solar-tunnel-dryer-fruits-vegetables-india.webp";
+import product2 from "../assets/images/products/solar-hybrid-dryer-biomass-backup.webp";
+import product3 from "../assets/images/products/industrial-solar-tunnel-dryer-commercial.webp";
+import product4 from "../assets/images/products/industrial-hybrid-dryer-plc-system.webp";
+import product5 from "../assets/images/products/custom-solar-drying-solutions-india.webp";
+import gallery1 from "../assets/images/gallery/solar-tunnel-dryer-installation-nashik.webp";
+import gallery2 from "../assets/images/gallery/hybrid-solar-tunnel-dryer-mahuva.webp";
+import gallery3 from "../assets/images/gallery/dehydrated-red-chilli-solar-dryer-output.webp";
+import gallery4 from "../assets/images/gallery/ss304-solar-dryer-trays-nashik-factory.webp";
+import gallery5 from "../assets/images/gallery/solar-air-circulation-ventilation-system.webp";
 
 export const products = [
   {

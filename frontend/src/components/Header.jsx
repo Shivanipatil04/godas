@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { companyInfo } from '../data/companyInfo';
 import { products } from '../data/products';
-import logoImg from '../assets/logo.png';
+import logoImg from '../assets/godas-business-corporation-logo.webp';
 
 export function Header({ onOpenQuoteModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -74,7 +74,7 @@ export function Header({ onOpenQuoteModal }) {
           {/* Brand Logo */}
           <Link to="/" className="flex items-center space-x-2.5 sm:space-x-3 group shrink-0">
             <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300">
-              <img src={logoImg} alt="Godas Business Corporation Logo" className="w-full h-full object-cover" />
+              <img src={logoImg} alt="Godas Business Corporation - Solar Dryer Manufacturers in India Logo" width="44" height="42" decoding="async" className="w-full h-full object-cover" />
             </div>
             <div className="flex flex-col justify-center">
               <span className="text-xl sm:text-2xl lg:text-[26px] font-black tracking-tight text-[#14532D] group-hover:text-[#16A34A] transition-colors leading-none">

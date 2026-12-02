@@ -42,6 +42,7 @@ export async function getProducts() {
 export async function getProductBySlug(slugOrId) {
   try {
     const res = await fetch(`${API_BASE_URL}/backend/api/products.php?slug=${encodeURIComponent(slugOrId)}&id=${encodeURIComponent(slugOrId)}`);
+    if (res.status === 404) return null;
     if (!res.ok) throw new Error('API request failed');
     const json = await res.json();
     if (json.success && json.data) {
@@ -52,10 +53,11 @@ export async function getProductBySlug(slugOrId) {
         secondaryImages: (p.secondaryImages || []).map(resolveImageUrl)
       };
     }
+    return null;
   } catch (err) {
     console.warn(`API fetch failed for product ${slugOrId}, using fallback:`, err);
   }
-  return fallbackProducts.find(p => p.slug === slugOrId || p.id === slugOrId) || fallbackProducts[0];
+  return fallbackProducts.find(p => p.slug === slugOrId || p.id === slugOrId) || null;
 }
 
 // Fetch Gallery Items

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { Header } from './components/Header';
@@ -9,11 +9,13 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { API_BASE_URL } from './api/config';
 
 import { Home } from './pages/Home';
-import { About } from './pages/About';
-import { Products } from './pages/Products';
-import { ProductDetail } from './pages/ProductDetail';
-import { Gallery } from './pages/Gallery';
-import { Contact } from './pages/Contact';
+
+const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })));
+const Products = lazy(() => import('./pages/Products').then(m => ({ default: m.Products })));
+const ProductDetail = lazy(() => import('./pages/ProductDetail').then(m => ({ default: m.ProductDetail })));
+const Gallery = lazy(() => import('./pages/Gallery').then(m => ({ default: m.Gallery })));
+const Contact = lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
+const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -55,16 +57,18 @@ function AppContent() {
       <Header onOpenQuoteModal={handleOpenQuoteModal} />
 
       <div className="flex-grow">
-        <Routes>
-          <Route path="/" element={<Home onOpenQuoteModal={handleOpenQuoteModal} />} />
-          <Route path="/about" element={<About onOpenQuoteModal={handleOpenQuoteModal} />} />
-          <Route path="/products" element={<Products onOpenQuoteModal={handleOpenQuoteModal} />} />
-          <Route path="/products/:slug" element={<ProductDetail onOpenQuoteModal={handleOpenQuoteModal} />} />
-          <Route path="/gallery" element={<Gallery onOpenQuoteModal={handleOpenQuoteModal} />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/admin" element={<AdminRedirect />} />
-          <Route path="*" element={<Home onOpenQuoteModal={handleOpenQuoteModal} />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+          <Routes>
+            <Route path="/" element={<Home onOpenQuoteModal={handleOpenQuoteModal} />} />
+            <Route path="/about" element={<About onOpenQuoteModal={handleOpenQuoteModal} />} />
+            <Route path="/products" element={<Products onOpenQuoteModal={handleOpenQuoteModal} />} />
+            <Route path="/products/:slug" element={<ProductDetail onOpenQuoteModal={handleOpenQuoteModal} />} />
+            <Route path="/gallery" element={<Gallery onOpenQuoteModal={handleOpenQuoteModal} />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/admin" element={<AdminRedirect />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </div>
 
       <Footer onOpenQuoteModal={handleOpenQuoteModal} />

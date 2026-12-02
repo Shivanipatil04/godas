@@ -10,8 +10,11 @@ export function ProductCard({ product, onOpenQuoteModal }) {
         <div className="relative h-52 sm:h-56 overflow-hidden bg-slate-100">
           <img
             src={product.image}
-            alt={product.name}
+            alt={`${product.name} - ${product.category} by Godas Business Corporation`}
+            width="640"
+            height="288"
             loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />

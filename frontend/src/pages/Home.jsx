@@ -4,7 +4,7 @@ import {
   Sun, Shield, ArrowRight, Award, FileText, CheckCircle2,
   Zap, Clock, Phone, Sparkles, Building2, Star, ChevronLeft, ChevronRight
 } from 'lucide-react';
-import { SEO } from '../components/SEO';
+import { SEO, SITE_URL } from '../components/SEO';
 import { products as fallbackProducts } from '../data/products';
 import { companyStats } from '../data/stats';
 import { testimonials as fallbackTestimonials } from '../data/testimonials';
@@ -15,7 +15,7 @@ import { FAQAccordion } from '../components/FAQAccordion';
 import { companyInfo } from '../data/companyInfo';
 import { RevealOnScroll, RevealItem } from '../components/RevealOnScroll';
 import { getProducts, getTestimonials } from '../api';
-import solarTunnelHeroImg from '../assets/images/frontdryer.jpeg';
+import solarTunnelHeroImg from '../assets/images/polycarbonate-solar-tunnel-dryer-hero-india.webp';
 
 export function Home({ onOpenQuoteModal }) {
   const testimonialScrollRef = useRef(null);
@@ -40,29 +40,68 @@ export function Home({ onOpenQuoteModal }) {
 
   const schemaData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": companyInfo.name,
-    "url": "https://godasbusinesscorp.com",
-    "logo": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=400&q=80",
-    "description": companyInfo.tagline,
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Nashik",
-      "addressRegion": "Maharashtra",
-      "addressCountry": "India"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": companyInfo.phones[0].number,
-      "contactType": "sales"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        "name": companyInfo.name,
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/godas-logo-512.png`,
+        "description": companyInfo.tagline,
+        "foundingDate": companyInfo.established,
+        "email": companyInfo.emails.sales,
+        "telephone": companyInfo.phones[0].raw,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shop No. 33, 4th Floor, Laxmi Vihar Apartment, Opp. New Era English School, Govind Nagar",
+          "addressLocality": "Nashik",
+          "addressRegion": "Maharashtra",
+          "postalCode": "422009",
+          "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": companyInfo.phones[0].raw,
+          "contactType": "sales",
+          "email": companyInfo.emails.sales
+        },
+        "sameAs": [
+          companyInfo.socialLinks.facebook,
+          companyInfo.socialLinks.instagram,
+          companyInfo.socialLinks.youtube
+        ]
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${SITE_URL}/#localbusiness`,
+        "name": companyInfo.name,
+        "url": SITE_URL,
+        "image": `${SITE_URL}/godas-logo-512.png`,
+        "description": companyInfo.tagline,
+        "telephone": companyInfo.phones[0].raw,
+        "email": companyInfo.emails.sales,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shop No. 33, 4th Floor, Laxmi Vihar Apartment, Opp. New Era English School, Govind Nagar",
+          "addressLocality": "Nashik",
+          "addressRegion": "Maharashtra",
+          "postalCode": "422009",
+          "addressCountry": "IN"
+        },
+        "areaServed": ["Maharashtra", "India"],
+        "parentOrganization": {
+          "@id": `${SITE_URL}/#organization`
+        }
+      }
+    ]
   };
 
   return (
     <>
       <SEO
-        title="Godas Business Corporation | Solar Tunnel Dryer & Food Dehydration Manufacturer India"
-        description="Leading manufacturer of Polycarbonate Sheet Solar Tunnel Dryers, Hybrid Solar Dryers, Electric Cabinet Tray Dryers & Food Dehydrators in Maharashtra, India. NHM/MNRE Subsidy Eligible."
+        title="Solar Dryer Manufacturers in India | Godas Business Corp"
+        description="Trusted solar dryer manufacturers in India & Maharashtra. Compare solar dryer price, installation & setup cost with Godas Business Corp. Up to 90% subsidy."
+        canonicalUrl={`${SITE_URL}/`}
         schemaData={schemaData}
       />
 
@@ -71,10 +110,15 @@ export function Home({ onOpenQuoteModal }) {
         {/* HERO SECTION */}
         <section className="relative text-white overflow-hidden min-h-[280px] sm:min-h-[400px] md:min-h-[850px] lg:min-h-[950px] flex items-end sm:items-center">
 
-          {/* Background Image */}
-          <div
-            className="absolute inset-0 bg-cover bg-center sm:bg-right-bottom"
-            style={{ backgroundImage: `url(${solarTunnelHeroImg})` }}
+          {/* Hero Background Image */}
+          <img
+            src={solarTunnelHeroImg}
+            alt="Polycarbonate solar tunnel dryer by Godas Business Corporation, solar dryer manufacturers in India"
+            width="1600"
+            height="900"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-center sm:object-right-bottom"
           />
 
           {/* Additional subtle bottom overlay */}
@@ -103,6 +147,9 @@ export function Home({ onOpenQuoteModal }) {
                 <span className="block sm:inline text-[#166534]">
                   <span className="block sm:inline">solar tunnel</span>{" "}
                   <span className="block sm:inline">dryers</span>
+                </span>
+                <span className="block text-[11px] sm:text-xl md:text-2xl lg:text-3xl font-bold text-emerald-100 mt-0.5 sm:mt-2 tracking-normal">
+                  Solar Dryer Manufacturers in India
                 </span>
               </h1>
             </RevealOnScroll>
@@ -188,8 +235,14 @@ export function Home({ onOpenQuoteModal }) {
             <RevealOnScroll direction="up" className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-[#14532D]">
-                  Our Products
+                  Our Products from Leading Solar Dryer Manufacturers
                 </h2>
+                <h3 className="text-sm sm:text-base font-bold text-[#16A34A] mt-1.5">
+                  Compare Batch Capacities &amp; Request Direct Solar Dryer Price
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                  Compare 100 kg to 15,000 kg batch systems across solar tunnel, hybrid, and heat pump models to evaluate solar dryer price and setup cost for your crop.
+                </p>
               </div>
 
               <Link
@@ -228,7 +281,7 @@ export function Home({ onOpenQuoteModal }) {
                 Verified Client Stories
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#14532D]">
-                What Farmers & Food Exporters Say
+                Solar Dryer Manufacturers in Maharashtra: What Our Clients Say
               </h2>
               <p className="text-slate-600 text-sm mt-2">
                 Trusted by Farmer Producer Companies (FPOs), spices exporters, and organic processors across India.
@@ -278,7 +331,11 @@ export function Home({ onOpenQuoteModal }) {
                   <div className="pt-4 mt-6 border-t border-slate-100 flex items-center space-x-3">
                     <img
                       src={item.image}
-                      alt={item.name}
+                      alt={`${item.name}, ${item.role} at ${item.organization}, ${item.location}`}
+                      width="44"
+                      height="44"
+                      loading="lazy"
+                      decoding="async"
                       className="w-11 h-11 rounded-full object-cover border-2 border-[#16A34A] shrink-0 shadow-xs"
                     />
                     <div>

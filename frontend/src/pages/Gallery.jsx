@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MapPin, X, ZoomIn, Sun, ArrowRight, FileText } from 'lucide-react';
-import { SEO } from '../components/SEO';
+import { SEO, SITE_URL } from '../components/SEO';
 import { galleryItems as fallbackGallery } from '../data/gallery';
 import { getGalleryItems } from '../api';
 
@@ -26,9 +26,10 @@ export function Gallery({ onOpenQuoteModal }) {
       <SEO 
         title="Project Gallery & Installations | Godas Business Corp"
         description="View photos of Polycarbonate Solar Tunnel Dryer installations, SS-304 manufacturing unit in Nashik, and high quality dehydrated crop results."
+        canonicalUrl={`${SITE_URL}/gallery`}
       />
 
-      <main className="font-sans">
+      <main className="font-sans overflow-x-hidden">
         
         {/* Banner */}
         <section className="bg-[#14532D] text-white py-16">
@@ -76,8 +77,11 @@ export function Gallery({ onOpenQuoteModal }) {
                 >
                   <img
                     src={item.image}
-                    alt={item.title}
+                    alt={`${item.title}${item.location ? ` in ${item.location}` : ''} - Godas Solar Dryer`}
+                    width="400"
+                    height="300"
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
@@ -105,7 +109,10 @@ export function Gallery({ onOpenQuoteModal }) {
               <div className="h-80 sm:h-[460px] bg-slate-950 relative">
                 <img
                   src={activeItem.image}
-                  alt="Gallery Preview"
+                  alt={`${activeItem.title}${activeItem.location ? ` in ${activeItem.location}` : ''} - Godas Solar Dryer`}
+                  width="800"
+                  height="600"
+                  decoding="async"
                   className="w-full h-full object-contain"
                 />
               </div>

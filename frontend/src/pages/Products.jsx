@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Filter, ArrowRight, Sun, FileText, CheckCircle2 } from 'lucide-react';
-import { SEO } from '../components/SEO';
+import { SEO, SITE_URL } from '../components/SEO';
 import { products as fallbackProducts } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 import { RevealOnScroll, RevealItem } from '../components/RevealOnScroll';
@@ -34,6 +34,7 @@ export function Products({ onOpenQuoteModal }) {
       <SEO 
         title="Industrial Solar Tunnel Dryer Equipment Catalog | Godas Business Corp"
         description="Browse our range of Polycarbonate Solar Tunnel Dryers, Hybrid Biomass Solar Dryers, Electric Cabinet Tray Dryers, and Commercial Heat Pump Dehydrators."
+        canonicalUrl={`${SITE_URL}/products`}
       />
 
       <main className="font-sans overflow-x-hidden">

@@ -33,8 +33,11 @@ export function FAQAccordion() {
             Knowledge Center & Technical Details
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#14532D]">
-            Frequently Asked Questions
+            FAQs on Solar Dryer Installation Cost &amp; Subsidies
           </h2>
+          <h3 className="text-sm sm:text-base font-bold text-[#16A34A] mt-1.5">
+            Transparent Solar Dryer Price, Setup Cost &amp; Technical Answers
+          </h3>
           <p className="text-slate-600 text-sm mt-2">
             Clear answers about solar tunnel drying operations, government subsidies, hybrid systems, and startup training.
           </p>

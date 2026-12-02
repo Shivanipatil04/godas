@@ -23,10 +23,10 @@ export function IndustryGrid() {
             Versatile Agricultural & Industrial Applications
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#14532D]">
-            Engineering Tailored Dehydration Solutions for Sectors
+            Tailored Solutions by Solar Dryer Manufacturers in India
           </h2>
           <p className="text-slate-600 text-sm mt-3 leading-relaxed">
-            From export-grade spices and Moringa leaf powder to seafood drying and botanical extracts, our solar tunnel dryers preserve peak nutritional value, aroma, and color.
+            From export-grade spices and Moringa leaf powder to seafood drying and botanical extracts, our solar tunnel dryers—engineered by experienced solar dryer manufacturers—preserve peak nutritional value, aroma, and color.
           </p>
         </RevealOnScroll>
 

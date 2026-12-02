@@ -7,7 +7,7 @@ import {
 import { companyInfo } from '../data/companyInfo';
 import { products } from '../data/products';
 import { SocialLinks } from './SocialLinks';
-import logoImg from '../assets/logo.png';
+import logoImg from '../assets/godas-business-corporation-logo.webp';
 
 export function Footer({ onOpenQuoteModal }) {
   return (
@@ -52,7 +52,7 @@ export function Footer({ onOpenQuoteModal }) {
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center space-x-3 group">
               <div className="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center shadow-md border-2 border-[#F4B400]">
-                <img src={logoImg} alt="Godas Business Corporation Logo" className="w-full h-full object-cover" />
+                <img src={logoImg} alt="Godas Business Corporation - Solar Dryer Manufacturers in India Logo" width="48" height="46" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
               <div>
                 <span className="text-2xl font-black text-white tracking-wider">GODAS</span>
@@ -128,7 +128,7 @@ export function Footer({ onOpenQuoteModal }) {
               {products.map(p => (
                 <li key={p.id}>
                   <Link 
-                    to={`/products/${p.id}`} 
+                    to={`/products/${p.slug || p.id}`} 
                     className="hover:text-[#F4B400] transition-colors flex items-center text-emerald-100/90"
                   >
                     <ArrowRight className="w-3 h-3 mr-1.5 text-[#F4B400] flex-shrink-0" />

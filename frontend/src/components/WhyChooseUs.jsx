@@ -31,10 +31,10 @@ export function WhyChooseUs() {
             <span>WHY CHOOSE GODAS BUSINESS CORPORATION</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#14532D] tracking-tight">
-            Why Choose Godas Solar Tunnel Dryer for your solar drying project?
+            Why Choose Godas Among Solar Dryer Manufacturing Companies?
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
-            With 20+ years of manufacturing experience, Godas Business Corporation builds India’s most reliable, food-grade solar tunnel dryers and hybrid dehydration machinery.
+            With 20+ years of manufacturing experience in Nashik, Godas Business Corporation stands out among solar dryer manufacturers in Maharashtra and India—helping lower your solar dryer installation cost through 35% to 90% subsidy support and durable SS-304 engineering.
           </p>
         </RevealOnScroll>
 
@@ -47,7 +47,7 @@ export function WhyChooseUs() {
                   <Check className="w-4 h-4 stroke-[3]" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-[#14532D]">{item.title}</h4>
+                  <h3 className="text-xs sm:text-sm font-bold text-[#14532D]">{item.title}</h3>
                   <p className="text-[11px] text-slate-500 mt-1 leading-snug">{item.desc}</p>
                 </div>
               </div>
@@ -58,7 +58,7 @@ export function WhyChooseUs() {
         {/* Section Heading */}
         <RevealOnScroll direction="up" className="text-center max-w-2xl mx-auto mb-8">
           <h3 className="text-xl sm:text-3xl font-extrabold text-[#14532D]">
-            Features & Advantages
+            Features &amp; Advantages That Lower Your Solar Dryer Setup Cost
           </h3>
           <p className="text-slate-600 text-xs sm:text-sm mt-1">
             Each card pairs a key engineering feature directly with its corresponding operational advantage.
